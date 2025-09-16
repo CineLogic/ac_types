@@ -2246,9 +2246,9 @@ public:
   const ac_int<width,true> data_ac_int() const { return Base::data_ac_int(); }
   const data_t &data() const { return Base::d; }
   template<typename T>
-  ac_ieee_float(const T &f, typename ac_private::template ac_ieee_float_constructor<Format,T>::type d = 0) : Base(ac_std_float_t(f)) {}
+  ac_ieee_float(const T &f, typename ac_private::template ac_ieee_float_constructor<Format,T>::type d = 0) : Base(ac_std_float_t(f)) { (void)d; }
   template<typename T>
-  explicit ac_ieee_float(const T &f, typename ac_private::template ac_ieee_float_constructor<Format,T>::type_explicit d = 0) : Base(ac_std_float_t(f)) {}
+  explicit ac_ieee_float(const T &f, typename ac_private::template ac_ieee_float_constructor<Format,T>::type_explicit d = 0) : Base(ac_std_float_t(f)) { (void)d; }
   explicit ac_ieee_float(int x) {
     *this = ac_ieee_float(ac_fixed<32,32,true>(x));
   }
